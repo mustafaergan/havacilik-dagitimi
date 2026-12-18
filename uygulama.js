@@ -246,7 +246,7 @@
     return `<ol class="zincir">${adlar.map((a) => `<li>${esc(a)}</li>`).join('')}</ol>`;
   }
 
-  const birimTahmin = (ad) => (/ms|sn altında/.test(ad) ? 'ms' : /%/.test(ad) ? '%' : '');
+  const birimTahmin = (ad) => (/\s(ms|sn)\s/.test(ad) ? 'ms' : /%/.test(ad) ? '%' : '');
 
   function cevapCiz(cv) {
     if (!cv) return '';
