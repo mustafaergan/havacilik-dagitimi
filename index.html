@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazılımcı Gözüyle Havacılık Dağıtımı · Çalışma rehberi</title>
+<meta name="description" content="Canlı mühendislik laboratuvarının slayt slayt çalışma rehberi: sahneler, terimler, seçenekler, ölçümler ve konuşma notları.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1730'/%3E%3Cpath d='M5 18l22-8-6 13-4-5-5 3 1-5z' fill='%23f5b942'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <button class="dugme" id="icindekilerAc" aria-label="İçindekiler" title="İçindekiler (T)">☰</button>
+  <div class="ust-baslik"><span id="ustSahne">Rehber</span><span id="ustSlayt" class="soluk"></span></div>
+  <button class="dugme" id="sozlukAc" title="Sözlük (S)">Sözlük</button>
+  <button class="dugme" id="sunumAc" title="Sunum modu (P)">Sunum modu</button>
+</header>
+<div class="ilerleme"><div id="ilerlemeCubuk"></div></div>
+
+<main id="sahne" tabindex="-1" aria-live="polite"></main>
+
+<nav class="alt">
+  <button class="dugme" id="geri" aria-label="Önceki slayt">← Önceki</button>
+  <span id="sayac" class="soluk"></span>
+  <button class="dugme birincil" id="ileri" aria-label="Sonraki slayt">Sonraki →</button>
+</nav>
+
+<aside id="icindekiler" class="cekmece" hidden>
+  <div class="cekmece-ust"><strong>İçindekiler</strong><button class="dugme" data-kapat>✕</button></div>
+  <ol id="icindekilerListe"></ol>
+</aside>
+
+<aside id="sozluk" class="cekmece cekmece-sag" hidden>
+  <div class="cekmece-ust"><strong>Sözlük</strong><button class="dugme" data-kapat>✕</button></div>
+  <input id="sozlukAra" type="search" placeholder="Terim ara…" autocomplete="off">
+  <div class="filtre" id="sozlukFiltre"></div>
+  <dl id="sozlukListe"></dl>
+</aside>
+
+<div id="terimKutu" class="terim-kutu" hidden></div>
+
+<noscript><p class="noscript">Bu rehber JavaScript ile çalışır.</p></noscript>
+<script src="olcum.js"></script>
+<script src="icerik.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
