@@ -7,26 +7,26 @@ window.ICERIK = {
   // Sahne başına anlatım. secenekler: strateji kimliği → { ne: ne yapar, neden: neden böyle sonuçlanır }
   sahneler: {
     bilet: {
-      benzetme: 'Bir uçak bileti, ekranda tek bir düğme; arkada ise sırayla çalışan sekiz halkalı bir zincir.',
+      benzetme: 'Bir uçak bileti, ekranda tek bir düğme; arkada ise sırayla çalışan yedi halkalı bir zincir: satış kanalı ve altı servis.',
       anlatim: [
         'Yolcu “satın al”a bastığında tek bir işlem yapılmaz. Önce boş yer sorulur (Availability), sonra fiyat hesaplanır (Pricing), yer tutulur ve rezervasyon kaydı (PNR) açılır (Reservation), para çekilir (Payment), bilet kesilir (Ticketing), en sonunda yolcuya bildirim gider ve para hesaplaşmaya (Settlement) aktarılır.',
         'Her halka ayrı bir servistir. Biri yavaşlarsa toplam süre uzar; biri durursa ondan sonraki her şey durur. Yazılımcı için bu bir dağıtık sistem problemidir: uçtan uca gecikme, servis bağımlılığı ve hata yayılımı.',
         'Bu sahnede hiçbir şey bozulmaz. Amaç, sonraki sahnelerde bozacağımız sağlıklı zinciri ve her halkanın süreye katkısını göstermek.',
       ],
       ekranda: {
-        problem: 'Zincirin modeli: sekiz aşama ve her servisin tipik gecikmesi.',
+        problem: 'Zincirin modeli: satış kanalı, altı servis ve her servisin tipik gecikmesi.',
         canli: 'Telefonlardaki her katılımcı bir istek. İstekler zincirde ilerler; telefon kendi isteğinin izini gösterir.',
         karsilastir: 'Bağımlılık görünümü: her servisin süreye payı, çağrı sayısı ve ödeme sonrası halkalar.',
       },
       secenekler: {},
-      terimler: ['dagitik', 'apigw', 'availability', 'pricing', 'pnr', 'eticket', 'ticketing', 'settlement', 'gecikme', 'p95', 'kanal'],
+      terimler: ['dagitik', 'availability', 'pricing', 'pnr', 'eticket', 'ticketing', 'settlement', 'gecikme', 'p95', 'kanal'],
       konusma: [
         'Salona sorun: “Bir uçak bileti aslında nedir?” Cevaplar genelde “koltuk” ya da “belge” olur. Arkasında bir zincir olduğunu gösterin.',
         'Ekranda en uzun payın Payment olduğunu gösterin: sürenin büyük bölümü dış sağlayıcıda geçer, bizim kodumuzda değil.',
         'Ödemeden sonraki halkaları işaret edin: para alındıktan sonra bir şey ters giderse sorun artık teknik değil, finansaldır. Bu cümle 2. sahneye köprüdür.',
       ],
       sorular: [
-        ['Gerçekte de sekiz servis mi var?', 'Sayı kuruluşa göre değişir; sahnedeki zincir kavramsal bir modeldir. Önemli olan sıralı bağımlılık fikri.'],
+        ['Gerçekte de altı servis mi var?', 'Sayı kuruluşa göre değişir; sahnedeki zincir kavramsal bir modeldir. Gerçekte önde kimlik doğrulama ve yönlendirme yapan bir API Gateway gibi altyapı katmanları da vardır; v3’te sade tutmak için gösterilmez. Önemli olan sıralı bağımlılık fikri.'],
         ['Neden hepsi sırayla, paralel değil mi?', 'Bazı adımlar paralel olabilir, ama ödeme bilet kesilmeden, bilet ödeme alınmadan yapılamaz: iş kuralı sırayı belirler.'],
       ],
       dikkat: 'Sahnedeki süreler simülasyon değerleridir, gerçek sistem ölçümü değildir.',
@@ -344,7 +344,7 @@ window.ICERIK = {
       ['Canlı', 'Önlemsiz koşu. Her katılımcı bir istek; telefon kendi isteğinin izini gösterir.'],
       ['Karar', 'Oylama (25 sn). Çoğunluk kararında tek seçim, kişisel kararda herkes kendi isteği için seçer.'],
       ['Uygula', 'Salonun kararıyla aynı koşulda koşu.'],
-      ['Değerlendirme', 'v2: bütün yaklaşımlar aynı koşulda yan yana; kriterler, kazanç, maliyet, risk.'],
+      ['Değerlendirme', 'v2 / v3: bütün yaklaşımlar aynı koşulda yan yana; kriterler, kazanç, maliyet, risk.'],
     ],
     kumanda: [
       ['K', 'Kontrol panelini açar / kapar.'],
@@ -358,6 +358,7 @@ window.ICERIK = {
     surumler: [
       ['v1', 'Problem / Karar / Çözüm üçlüsü ve 100 üzerinden boyut puanları.'],
       ['v2', 'Sahneye özgü karşılaştırma modeli; yalnızca ölçülen değerler; iş kuralı reddi teknik hatadan ayrı; her sonuçta beş soru: iş problemi, yaklaşım, kazanç, maliyet, riskler.'],
+      ['v3', 'v2 değerlendirmesi aynen; ilk sahnedeki servis zinciri API Gateway olmadan, daha sade. Bu rehberdeki ölçümler v3 içindir.'],
     ],
     akislar: [
       ['Kısa akış (~15–20 dk)', 'Bilet → Ödeme → Son koltuk → Çift tahsilat → Arama yağmuru → Zincirleme kesinti → EDIFACT/NDC → Kapanış'],
