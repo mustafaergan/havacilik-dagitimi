@@ -15,8 +15,10 @@ window.ICERIK = {
       ],
       ekranda: {
         problem: 'Zincirin modeli: satış kanalı, altı servis ve her servisin tipik gecikmesi.',
+        oylama: 'Tahmin: “Hangi servis bozulursa satış en çok etkilenir?” Salon Availability, Pricing, Payment ve Ticketing arasından oy verir.',
+        uygula: 'Halka bozuldu: çoğunluğun seçtiği servis yavaşlar ve %25 hata verir; aynı istekler bozuk zincirden geçer.',
         canli: 'Telefonlardaki her katılımcı bir istek. İstekler zincirde ilerler; telefon kendi isteğinin izini gösterir.',
-        karsilastir: 'Bağımlılık görünümü: her servisin süreye payı, çağrı sayısı ve ödeme sonrası halkalar.',
+        karsilastir: 'Bağımlılıklar: her servisin süreye payı ve “durursa kaç adım durur”; bozulan halka kırmızı, altta sağlıklı → bozuk karşılaştırması.',
       },
       secenekler: {},
       terimler: ['dagitik', 'availability', 'pricing', 'pnr', 'eticket', 'ticketing', 'settlement', 'gecikme', 'p95', 'kanal'],
@@ -24,6 +26,8 @@ window.ICERIK = {
         'Salona sorun: “Bir uçak bileti aslında nedir?” Cevaplar genelde “koltuk” ya da “belge” olur. Arkasında bir zincir olduğunu gösterin.',
         'Ekranda en uzun payın Payment olduğunu gösterin: sürenin büyük bölümü dış sağlayıcıda geçer, bizim kodumuzda değil.',
         'Ödemeden sonraki halkaları işaret edin: para alındıktan sonra bir şey ters giderse sorun artık teknik değil, finansaldır. Bu cümle 2. sahneye köprüdür.',
+        'Tahminden önce dört halkayı Türkçeleriyle sayın: Availability (yer durumu), Pricing (fiyatlama), Payment (ödeme), Ticketing (biletleme). Sonra birkaç saniye sessiz kalın.',
+        'Sonuç: aynı arıza oranı, farklı bedel. Availability bozulursa satış durur ama kimsenin parası gitmez; Ticketing bozulursa para çekilmiş ama bilet yok: “Param çekildi, biletim nerede?”',
       ],
       sorular: [
         ['Gerçekte de altı servis mi var?', 'Sayı kuruluşa göre değişir; sahnedeki zincir kavramsal bir modeldir. Gerçekte önde kimlik doğrulama ve yönlendirme yapan bir API Gateway gibi altyapı katmanları da vardır; v3’te sade tutmak için gösterilmez. Önemli olan sıralı bağımlılık fikri.'],
@@ -42,9 +46,9 @@ window.ICERIK = {
       ekranda: {
         problem: 'Ödeme sonrası biletleme cevap vermiyor; zaman aşımı oranı ve “zaman aşımında bilet oluştu mu” ayarı.',
         canli: 'Önlemsiz koşu: “sonucu belirsiz” kutusu dolar.',
-        oylama: 'Kişisel karar: her katılımcı kendi isteği için seçer, herkes kendi seçiminin sonucunu telefonunda görür.',
-        uygula: 'Salonun karışık kararlarıyla koşu.',
-        karsilastir: 'Bütün yaklaşımlar aynı koşulda yan yana: kriterler, kazanç, maliyet, risk.',
+        oylama: 'Çoğunluk kararı (v4): üç şık, durumu sorgula, bekleyene al ya da hemen iade et. Üçü de savunulabilir; tuzak şık yok.',
+        uygula: 'Salonun seçtiği yaklaşımla aynı istekler.',
+        karsilastir: 'Sade rapor: “önlem yokken” ve “sizin seçiminiz” yan yana; kazanç, bedel, risk. Bütün seçenekler düğmeyle açılır.',
       },
       secenekler: {
         yok: { ne: 'Hiçbir şey yapmaz; işlem belirsiz kalır.', neden: 'Para alınmış ama bilet durumu bilinmeyen işlemler birikir; hepsi elle incelenmek zorunda kalır.' },
@@ -57,8 +61,9 @@ window.ICERIK = {
       terimler: ['timeout', 'disttx', 'saga', 'reconciliation', 'state', 'bekleyen', 'belirsiz', 'mukerrer', 'idempotency'],
       konusma: [
         'Ana cümle: “Bir servisten cevap alamamak, işlemin gerçekleşmediği anlamına gelmez.”',
-        '“Hemen yeniden kes” ve “hemen iade et” sezgisel ama ikisi de bir varsayıma dayanıyor. Varsayım yerine sorgulamak gerekir.',
-        'Sorgula ve Bekle seçenekleri de kriterleri geçer: salon doğru seçtiyse ekranda bu başarısız gösterilmez, salonun kolonu seçili gelir.',
+        'Yalnızca salonun seçtiği şıkkın bedelini anlatın: “Bunu kazandınız, bunu ödediniz. Başka şık seçseydiniz bedeliniz farklı olurdu.”',
+        'Hemen iade seçilirse: müşteri hemen rahatlar, ama bileti aslında kesilmiş yolcuların parası da iade edilir (finansal tutarsızlık).',
+        'Mühendislik adını en sonda tek cümleyle söyleyin: “Bu yaklaşımın adı Saga; önemli olan adı değil, verdiğiniz karar.” v1–v3’teki “hemen yeniden bilet kes” şıkkı v4’te yok.',
         'Maliyeti mutlaka söyleyin: ek sorgu, daha uzun süre, bekleyen yolcu. Çözüm bedava değildir.',
       ],
       sorular: [
@@ -77,21 +82,23 @@ window.ICERIK = {
       ],
       ekranda: {
         problem: 'Satılabilir koltuk sayısı, eşzamanlı istek sayısı, isteklerin geliş aralığı.',
-        canli: 'Kontrolsüz koşu: koltuk haritasında kapasiteden fazla yeşil.',
-        oylama: 'Çoğunluk kararı: bütün sistem için tek yöntem.',
+        canli: 'Önlemsiz (kontrolsüz) koşu: koltuk haritasında kapasiteden fazla yeşil.',
+        oylama: 'Çoğunluk kararı: kilitle, sürüm kontrolü ya da bilinçli overbooking (v4’te “kontrol olmadan işle” şık değil, yalnızca başlangıç).',
         uygula: 'Seçilen yöntemle aynı istekler.',
-        karsilastir: 'Kontrolsüz, Pessimistic ve Optimistic yan yana; kilit bekleme ve çakışma maliyetleri.',
+        karsilastir: 'Sade rapor: önlemsiz ile salonun seçimi; kapasite aşımı, kilit bekleme, çakışma ya da “herkes gelirse kapıda kalan yolcu”.',
       },
       secenekler: {
         kontrolsuz: { ne: 'Okur ve yazar; araya girenleri hiç kontrol etmez.', neden: 'Hızlıdır ama kapasite aşılır: satılamayacak koltuklar satılır.' },
         pesimistik: { ne: 'Kaydı kilitler; diğer istekler kilit açılana kadar sırada bekler.', neden: 'Doğrudur ama bekleme süresi uzar; kilit süresi aşılırsa bazı istekler zaman aşımına düşer (koltuk yine doğru satılır).' },
         optimistik: { ne: 'Sürüm numarasıyla yazar; sürüm değiştiyse okuyup yeniden dener.', neden: 'Doğrudur ve bekletmez; bedeli çakışma ve yeniden deneme sayısıdır. Çakışma yoğunsa deneme sayısı artar.' },
+        overbooking: { ne: 'Sürüm kontrolüyle satar, ama kapasitenin %30 fazlasına kadar (7 koltukta 9 satış).', neden: 'Gelmeyen yolcu hesabıyla daha çok satış ve boş koltuk yok; bedeli herkes gelirse kapıda kalan yolcu ve tazminat. Yazılım hatası değil, bilinçli iş kararı.' },
       },
       terimler: ['concurrency', 'race', 'atomicity', 'pesimistik', 'optimistik', 'locktimeout', 'envanter', 'overbooking', 'isret'],
       konusma: [
         'Ana cümle: “Bir koltuk satışı, yazılımcı için eşzamanlı kaynak yönetimi problemidir.”',
         'Kilitli yöntemlerde başarılı işlem sayısı düşer: bu bir hata değil, yer olmadığı için yapılan doğru rettir. Ekranda “iş kuralı reddi” ayrı kutudadır.',
-        'Bilinçli overbooking ayarını açıp gösterebilirsiniz: aşımdan ayrı sayılır.',
+        'Girişte: “7 koltuk var, 10’dan fazla istek aynı anda geldi; birkaç talep karşılanamayacak.” (“Fazladan satılacak koltuk” demeyin.)',
+        'Overbooking seçilirse: “Havacılar bunu bilerek yapar; gelmeyen yolcu hesabı var. Ama herkes gelirse bedeli kapıda kalan yolcu öder.”',
         'Pessimistic ve Optimistic arasındaki seçim çakışma yoğunluğuna bağlıdır: az çakışmada optimistik ucuz, çok çakışmada kilit daha öngörülebilir.',
       ],
       sorular: [
@@ -344,7 +351,7 @@ window.ICERIK = {
       ['Canlı', 'Önlemsiz koşu. Her katılımcı bir istek; telefon kendi isteğinin izini gösterir.'],
       ['Karar', 'Oylama (25 sn). Çoğunluk kararında tek seçim, kişisel kararda herkes kendi isteği için seçer.'],
       ['Uygula', 'Salonun kararıyla aynı koşulda koşu.'],
-      ['Değerlendirme', 'v2 / v3: bütün yaklaşımlar aynı koşulda yan yana; kriterler, kazanç, maliyet, risk.'],
+      ['Değerlendirme', 'v2 / v3: bütün yaklaşımlar aynı koşulda yan yana. v4: önlem yokken ve sizin seçiminiz; kazanç, bedel, risk.'],
     ],
     kumanda: [
       ['K', 'Kontrol panelini açar / kapar.'],
@@ -354,14 +361,18 @@ window.ICERIK = {
       ['Otomatik / elle ilerleme', 'Otomatikte koşu bitince sonraki aşamaya geçilir.'],
       ['Sunum / mühendislik modu', 'Mühendislik modu perdede ayrıntılı olay kaydını gösterir.'],
       ['Programdaki sahneye dön', 'Panelde başka senaryoya geçildiyse adımı programdaki senaryoya döndürür.'],
+      ['Oyunu 2 dk sonra bitir', 'Katılım ekranında (v4): geri sayım başlar, süre dolunca uçuş durur ve miller sabitlenir. “1 dk” daha kısası; “süreyi kaldır” oyunu yeniden açar.'],
+      ['Çek', 'Ödül ekranında kazananı seçer. Örnek katılımcılar ve önceki kazananlar aday olmaz; “Bir daha çek” yenisini seçer.'],
+      ['Bütün seçenekleri göster', 'v4 sade raporunda bütün şıkları ve kriterleri açar; bir başlığa tıklamak o şıkkın kartlarını gösterir.'],
     ],
     surumler: [
       ['v1', 'Problem / Karar / Çözüm üçlüsü ve 100 üzerinden boyut puanları.'],
       ['v2', 'Sahneye özgü karşılaştırma modeli; yalnızca ölçülen değerler; iş kuralı reddi teknik hatadan ayrı; her sonuçta beş soru: iş problemi, yaklaşım, kazanç, maliyet, riskler.'],
-      ['v3', 'v2 değerlendirmesi aynen; ilk sahnedeki servis zinciri API Gateway olmadan, daha sade. Bu rehberdeki ölçümler v3 içindir.'],
+      ['v3', 'v2 değerlendirmesi aynen; ilk sahnedeki servis zinciri API Gateway olmadan, daha sade.'],
+      ['v4', 'v3 + ilk sahnede tahmin oylaması ve bozulan halka; tuzak şık yok (ödemede üç şık, son koltukta bilinçli overbooking); sade sonuç raporu; oyun sonunda, ilk sahneden sonra ve kapanışta ödül çekilişi. Bu rehberdeki ölçümler v4 içindir.'],
     ],
     akislar: [
-      ['Kısa akış (~15–20 dk)', 'Bilet → Ödeme → Son koltuk → Çift tahsilat → Arama yağmuru → Zincirleme kesinti → EDIFACT/NDC → Kapanış'],
+      ['Kısa akış (~15–20 dk)', 'Katılım + uçuş oyunu → Ödül → Bilet (tahmin) → Ödül → Ödeme → Son koltuk → Çift tahsilat → Arama yağmuru → Zincirleme kesinti → EDIFACT/NDC → Kapanış → Son ödül → Sorular'],
       ['Tam akış (10 sahne)', 'Kısa akışa Fiyat ve önbellek, İptal ve iade, Yapay zekâ ajanları eklenir.'],
     ],
     kategoriler: [

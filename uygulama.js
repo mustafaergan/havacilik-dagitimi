@@ -121,9 +121,9 @@
           ${I.lab.surumler.map(([a, b]) => `<p><span class="rozet">${esc(a)}</span> ${esc(b)}</p>`).join('')}
           <h3>Hazır akışlar</h3>
           <ul class="sade">
-            <li>Havacılık Dağıtımı · Canlı Laboratuvar v3 (kısa)</li>
-            <li>Havacılık Dağıtımı · Canlı Laboratuvar v3 (10 sahne)</li>
-            <li class="soluk">v2 ve v1 karşılıkları da duruyor: aynı adlar, “v2” ile ya da sürüm eki olmadan</li>
+            <li>Havacılık Dağıtımı · Canlı Laboratuvar v4 (kısa)</li>
+            <li>Havacılık Dağıtımı · Canlı Laboratuvar v4 (10 sahne)</li>
+            <li class="soluk">v3, v2 ve v1 karşılıkları da duruyor: aynı adlar, sürüm ekiyle</li>
           </ul>
         </div>
       </div>
@@ -189,7 +189,7 @@
           <div>
             <h3>Karar</h3>
             ${t.soru ? `<p class="soru">“${esc(t.soru)}”</p>` : '<p class="soluk">Bu sahnede karar yok.</p>'}
-            ${t.stratejiler?.length && sid !== 'bilet' ? `<p class="soluk kucuk">${t.kararTuru === 'kisisel' ? 'Kişisel karar: herkes kendi isteği için seçer.' : 'Çoğunluk kararı: bütün sistem için tek seçim.'}</p>` : ''}
+            ${t.stratejiler?.length ? `<p class="soluk kucuk">${t.kararTuru === 'kisisel' ? 'Kişisel karar: herkes kendi isteği için seçer.' : 'Çoğunluk kararı: bütün sistem için tek seçim.'}</p>` : ''}
           </div>
           <div>
             <h3>Panel ayarları (varsayılan)</h3>
@@ -282,6 +282,13 @@
                 </div>`).join('')}
             </div>
             <p class="soluk kucuk">Turuncu: ödemeden sonraki halkalar. Para alınmış satışları taşırlar.</p>
+            ${v.bozulanlar?.length ? `
+            <h3>Hangi halka bozulursa? (salonun tahmini)</h3>
+            <table class="tablo">
+              <thead><tr><th>Bozulan</th><th class="sag">Tamamlanan</th><th class="sag">Yarıda kalan</th><th class="sag">Para çekildi, bilet yok</th></tr></thead>
+              <tbody>${v.bozulanlar.map((b) => `<tr><td>${esc(b.ad)}</td><td class="sag">${sayi(b.bozuk.tamam)} / ${sayi(b.toplam)}</td><td class="sag">${sayi(b.bozuk.basarisiz)}</td><td class="sag">${b.bozuk.tutarsiz ? `<b>${sayi(b.bozuk.tutarsiz)}</b>` : '0'}</td></tr>`).join('')}</tbody>
+            </table>
+            <p class="soluk kucuk">Hepsinde arıza aynı: servis yavaş ve %25 hatalı. Fark, halkanın zincirdeki yerinden geliyor.</p>` : ''}
             <div class="mini-olcum">
               <div><b>${sayi(v.olcum.toplam)}</b><span>istek</span></div>
               <div><b>${bic(v.olcum.ortSure, 'ms')}</b><span>ortalama</span></div>
