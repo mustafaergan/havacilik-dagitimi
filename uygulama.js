@@ -121,9 +121,9 @@
           ${I.lab.surumler.map(([a, b]) => `<p><span class="rozet">${esc(a)}</span> ${esc(b)}</p>`).join('')}
           <h3>Hazır akışlar</h3>
           <ul class="sade">
-            <li>Havacılık Dağıtımı · Canlı Laboratuvar v4 (kısa)</li>
-            <li>Havacılık Dağıtımı · Canlı Laboratuvar v4 (10 sahne)</li>
-            <li class="soluk">v3, v2 ve v1 karşılıkları da duruyor: aynı adlar, sürüm ekiyle</li>
+            <li>Havacılık Dağıtımı · Canlı Laboratuvar v5 (kısa)</li>
+            <li>Havacılık Dağıtımı · Canlı Laboratuvar v5 (10 sahne)</li>
+            <li class="soluk">v4, v3, v2 ve v1 karşılıkları da duruyor (v4: gerçek veri kutusu yok): aynı adlar, sürüm ekiyle</li>
           </ul>
         </div>
       </div>

@@ -369,7 +369,8 @@ window.ICERIK = {
       ['v1', 'Problem / Karar / Çözüm üçlüsü ve 100 üzerinden boyut puanları.'],
       ['v2', 'Sahneye özgü karşılaştırma modeli; yalnızca ölçülen değerler; iş kuralı reddi teknik hatadan ayrı; her sonuçta beş soru: iş problemi, yaklaşım, kazanç, maliyet, riskler.'],
       ['v3', 'v2 değerlendirmesi aynen; ilk sahnedeki servis zinciri API Gateway olmadan, daha sade.'],
-      ['v4', 'v3 + ilk sahnede tahmin oylaması ve bozulan halka; tuzak şık yok (ödemede üç şık, son koltukta bilinçli overbooking); sade sonuç raporu; oyun sonunda, ilk sahneden sonra ve kapanışta ödül çekilişi. Bu rehberdeki ölçümler v4 içindir.'],
+      ['v4', 'v3 + ilk sahnede tahmin oylaması ve bozulan halka; tuzak şık yok (ödemede üç şık, son koltukta bilinçli overbooking); sade sonuç raporu; oyun sonunda, ilk sahneden sonra ve kapanışta ödül çekilişi. '],
+      ['v5', 'v4 + her sahnede kaynaklı 2024–2025 gerçek veriler (Gerçek dünyada kutusu); overbooking %15 (no-show %5–15), bilet tutarı 2.850 TL. Bu rehberdeki ölçümler v5 içindir.'],
     ],
     akislar: [
       ['Kısa akış (~15–20 dk)', 'Katılım + uçuş oyunu → Ödül → Bilet (tahmin) → Ödül → Ödeme → Son koltuk → Çift tahsilat → Arama yağmuru → Zincirleme kesinti → EDIFACT/NDC → Kapanış → Son ödül → Sorular'],
