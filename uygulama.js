@@ -47,7 +47,7 @@
       <p class="alt-baslik">${esc(I.altBaslik)}</p>
       <div class="kapak-ucak" aria-hidden="true">✈</div>
       <p class="kapak-ipucu">Gezinmek için <kbd>→</kbd> <kbd>←</kbd>, içindekiler için <kbd>T</kbd>, sözlük için <kbd>S</kbd>.</p>
-      <p class="uyari">Sahnelerdeki bütün sayılar simülasyon değeridir; gerçek sektör istatistiği değildir.</p>
+      <p class="uyari">Sahne sonuçları simülasyondur. Her sahnenin “Gerçek dünyada” bölümündeki veriler kaynaklıdır (2024–2025); sahnedeki arıza oranları salonda görünsün diye büyütülmüştür.</p>
     </section>`);
 
   ekle('rehber', null, 'Bu rehber nasıl kullanılır', () => `
@@ -266,7 +266,14 @@
     const v = O.sahneler[sid].olcum;
     const c = I.sahneler[sid];
     const bas = `${ust}<h2>${sid === 'bilet' ? 'Bağımlılıklar ve ölçüm' : sid === 'ndc' ? 'Koşullar ve ölçüm' : 'Seçenekler ve ölçüm'}</h2>`;
-    const dipnot = `<p class="soluk kucuk dipnot">Simülasyon: varsayılan ayarlar, tohum ${O.tohum}. Canlıda salonun sayısı ve panel ayarları sonuçları değiştirir; değerler sektör istatistiği değildir.</p>`;
+    const g = O.sahneler[sid].gercek;
+    const dipnot = `${g?.veriler?.length ? `
+      <div class="gercek-veri">
+        <h3>Gerçek dünyada</h3>
+        <ul>${g.veriler.map((v) => `<li>${esc(v.metin)} <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.kaynak)}</a></li>`).join('')}</ul>
+        ${g.sahnede ? `<p class="soluk kucuk">Sahnede: ${esc(g.sahnede)}</p>` : ''}
+      </div>` : ''}
+      <p class="soluk kucuk dipnot">Simülasyon: varsayılan ayarlar, tohum ${O.tohum}. Canlıda salonun sayısı ve panel ayarları sonuçları değiştirir.</p>`;
 
     if (v.model === 'model') {
       const enCok = Math.max(...v.servisler.map((s) => s.pay));

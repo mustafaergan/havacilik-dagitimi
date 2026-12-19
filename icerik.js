@@ -1,4 +1,4 @@
-// Çalışma rehberinin anlatım içeriği. Ölçümler olcum.js'ten gelir (simülasyon; sektör istatistiği değildir).
+// Çalışma rehberinin anlatım içeriği. Ölçümler olcum.js'ten gelir (simülasyon; kaynaklı gerçek veriler de olcum.js'te, sahnenin “gercek” alanında).
 window.ICERIK = {
   baslik: 'Yazılımcı Gözüyle Havacılık Dağıtımı',
   altBaslik: 'Canlı laboratuvarın slayt slayt çalışma rehberi',
@@ -11,7 +11,7 @@ window.ICERIK = {
       anlatim: [
         'Yolcu “satın al”a bastığında tek bir işlem yapılmaz. Önce boş yer sorulur (Availability), sonra fiyat hesaplanır (Pricing), yer tutulur ve rezervasyon kaydı (PNR) açılır (Reservation), para çekilir (Payment), bilet kesilir (Ticketing), en sonunda yolcuya bildirim gider ve para hesaplaşmaya (Settlement) aktarılır.',
         'Her halka ayrı bir servistir. Biri yavaşlarsa toplam süre uzar; biri durursa ondan sonraki her şey durur. Yazılımcı için bu bir dağıtık sistem problemidir: uçtan uca gecikme, servis bağımlılığı ve hata yayılımı.',
-        'Bu sahnede hiçbir şey bozulmaz. Amaç, sonraki sahnelerde bozacağımız sağlıklı zinciri ve her halkanın süreye katkısını göstermek.',
+        'Önce sağlıklı zinciri ve her halkanın süreye katkısını görürüz. Sonra (v4) salon hangi halka bozulursa satışın en çok etkileneceğini tahmin eder; o halka bozulur ve sonuç sağlıklı zincirle yan yana gösterilir.',
       ],
       ekranda: {
         problem: 'Zincirin modeli: satış kanalı, altı servis ve her servisin tipik gecikmesi.',
@@ -91,7 +91,7 @@ window.ICERIK = {
         kontrolsuz: { ne: 'Okur ve yazar; araya girenleri hiç kontrol etmez.', neden: 'Hızlıdır ama kapasite aşılır: satılamayacak koltuklar satılır.' },
         pesimistik: { ne: 'Kaydı kilitler; diğer istekler kilit açılana kadar sırada bekler.', neden: 'Doğrudur ama bekleme süresi uzar; kilit süresi aşılırsa bazı istekler zaman aşımına düşer (koltuk yine doğru satılır).' },
         optimistik: { ne: 'Sürüm numarasıyla yazar; sürüm değiştiyse okuyup yeniden dener.', neden: 'Doğrudur ve bekletmez; bedeli çakışma ve yeniden deneme sayısıdır. Çakışma yoğunsa deneme sayısı artar.' },
-        overbooking: { ne: 'Sürüm kontrolüyle satar, ama kapasitenin %30 fazlasına kadar (7 koltukta 9 satış).', neden: 'Gelmeyen yolcu hesabıyla daha çok satış ve boş koltuk yok; bedeli herkes gelirse kapıda kalan yolcu ve tazminat. Yazılım hatası değil, bilinçli iş kararı.' },
+        overbooking: { ne: 'Sürüm kontrolüyle satar, ama kapasitenin %15 fazlasına kadar (7 koltukta 8 satış; no-show oranı %5–15).', neden: 'Gelmeyen yolcu hesabıyla daha çok satış ve boş koltuk yok; bedeli herkes gelirse kapıda kalan yolcu ve tazminat. Yazılım hatası değil, bilinçli iş kararı.' },
       },
       terimler: ['concurrency', 'race', 'atomicity', 'pesimistik', 'optimistik', 'locktimeout', 'envanter', 'overbooking', 'isret'],
       konusma: [

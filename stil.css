@@ -268,3 +268,10 @@ body.sunum .slayt { max-width: 1300px; }
   .terim { color: #111; border: 0; }
   .tablo.strateji tbody tr.secili { outline: 0; background: #fff6e0; }
 }
+
+/* Gerçek dünyada: kaynaklı veriler */
+.gercek-veri { margin-top: 1em; padding: .7em 1em; border: 1px solid rgba(120, 200, 140, .45); border-radius: 12px; background: rgba(120, 200, 140, .06); }
+.gercek-veri h3 { margin: 0 0 .4em; }
+.gercek-veri ul { margin: 0; padding-left: 1.2em; display: grid; gap: .35em; }
+.gercek-veri a { font-size: .85em; opacity: .85; }
+@media print { .gercek-veri a::after { content: " (" attr(href) ")"; font-size: .75em; } }
