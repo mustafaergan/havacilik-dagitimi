@@ -112,14 +112,14 @@
   ekle('harita', null, 'Akış haritası', () => `
     <section class="slayt">
       <h2>Akış haritası</h2>
-      <p>Lobi oyunuyla açılır, sahnelerle ilerler, kapanış mesajıyla biter. <span class="rozet kisa">Kısa</span> işaretli sahneler 15–20 dakikalık kısa akıştadır.</p>
+      <p>Girişle açılır, elle başlatılan oyunla devam eder, sahnelerle ilerler, kapanış mesajıyla biter. <span class="rozet kisa">v6</span> işaretli dört sahne sunumda anlatılır; diğerleri ek sahnelerdir.</p>
       <div class="harita">
         ${SIRA.map((sid) => { const t = tanim(sid); return `
           <a class="harita-kart" href="#${sid}/giris">
             <span class="no">${t.no}</span>
             <span class="ad">${esc(t.baslik)}</span>
             <span class="kisa-ad soluk">${esc(t.kisa)}</span>
-            ${kisada.has(sid) ? '<span class="rozet kisa">Kısa</span>' : ''}
+            ${kisada.has(sid) ? '<span class="rozet kisa">v6</span>' : ''}
           </a>`; }).join('')}
       </div>
       <div class="iki-kolon kucuk">
@@ -150,8 +150,8 @@
           ${I.lab.surumler.map(([a, b]) => `<p><span class="rozet">${esc(a)}</span> ${esc(b)}</p>`).join('')}
           <h3>Hazır akışlar</h3>
           <ul class="sade">
-            <li>Havacılık Dağıtımı · Canlı Laboratuvar v5 (kısa)</li>
-            <li>Havacılık Dağıtımı · Canlı Laboratuvar v5 (10 sahne)</li>
+            <li>Havacılık Dağıtımı · Canlı Laboratuvar v6 (odaklı)</li>
+            <li class="soluk">v5 (kısa / 10 sahne): bütün sahneler, kaynaklı verilerle</li>
             <li class="soluk">v4, v3, v2 ve v1 karşılıkları da duruyor (v4: gerçek veri kutusu yok): aynı adlar, sürüm ekiyle</li>
           </ul>
         </div>
@@ -162,7 +162,7 @@
     const t = tanim(sid);
     const c = I.sahneler[sid];
     const veri = O.sahneler[sid];
-    const ust = `<p class="ust-etiket">Sahne ${t.no} · ${esc(t.kisa)}${kisada.has(sid) ? ' <span class="rozet kisa">Kısa akışta</span>' : ''}</p>`;
+    const ust = `<p class="ust-etiket">Sahne ${t.no} · ${esc(t.kisa)}${kisada.has(sid) ? ' <span class="rozet kisa">v6 akışında</span>' : ''}</p>`;
 
     ekle(`${sid}/giris`, sid, 'Sahne', () => `
       <section class="slayt sahne-giris">
@@ -468,7 +468,7 @@
       if (s.id === 'kapanis') {
         for (const sid of SIRA) {
           const t = tanim(sid);
-          html += `<li class="grup"><a href="#${sid}/giris"><span class="no">${t.no}</span>${esc(t.baslik)}${kisada.has(sid) ? ' <span class="rozet kisa">Kısa</span>' : ''}</a><ol>${slaytlar.filter((x) => x.sahne === sid).map((x) => `<li><a href="#${x.id}">${esc(x.baslik)}</a></li>`).join('')}</ol></li>`;
+          html += `<li class="grup"><a href="#${sid}/giris"><span class="no">${t.no}</span>${esc(t.baslik)}${kisada.has(sid) ? ' <span class="rozet kisa">v6</span>' : ''}</a><ol>${slaytlar.filter((x) => x.sahne === sid).map((x) => `<li><a href="#${x.id}">${esc(x.baslik)}</a></li>`).join('')}</ol></li>`;
         }
       }
       html += `<li><a href="#${s.id}">${esc(s.baslik)}</a></li>`;

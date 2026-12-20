@@ -8,13 +8,13 @@ window.ICERIK = {
     anaCumle: 'Her sahnede seçimi siz yapacaksınız; sonucu ve bedelini birlikte göreceğiz.',
     ayaklar: [
       { ad: 'Müşteri memnuniyeti', soru: 'Yolcu ne kadar bekliyor, fiyat sürprizi yaşıyor mu, ödemesi belirsiz kalıyor mu?',
-        ornek: 'Fiyatı önbellekten gösterip hızlı cevap verirsek yolcu memnun olur; ama fiyat güncelliğini yitirmiş olabilir.', sahneler: 'Bilet, Arama yağmuru' },
+        ornek: 'Fiyatı önbellekten gösterip hızlı cevap verirsek yolcu memnun olur; ama fiyat güncelliğini yitirmiş olabilir.', sahneler: 'Bir uçak bileti nedir, High look-to-book' },
       { ad: 'Veri tutarlılığı', soru: 'Aynı koltuk iki kişiye satıldı mı, aynı ödeme iki kez çekildi mi?',
-        ornek: 'Koltuğu kilitlersek çift satış olmaz; ama yoğunlukta yolcular sırada bekler.', sahneler: 'Son koltuk, Çift tahsilat' },
+        ornek: 'Koltuğu kilitlersek çift satış olmaz; ama yoğunlukta yolcular sırada bekler.', sahneler: 'Para var, bilet yok' },
       { ad: 'Kaynak yönetimi', soru: 'Sistem yoğunlukta ne kadar isteği kaldırıyor, darboğaz nerede, ne kadar sunucu gerekiyor?',
-        ornek: 'Her yağmura yetecek sistem kurabiliriz; ama yılın çoğunda boş duran kapasiteye para öderiz.', sahneler: 'Arama yağmuru, Zincirleme kesinti' },
+        ornek: 'Her yağmura yetecek sistem kurabiliriz; ama yılın çoğunda boş duran kapasiteye para öderiz.', sahneler: 'High look-to-book' },
       { ad: 'Operasyonel yük ve maliyet', soru: 'İtiraz, iptal, çağrı merkezi, ek sorgu, mutabakat: bedeli kim taşıyor?',
-        ornek: 'Belirsiz ödemeyi sistem kendisi sorgularsa yolcu fark etmez; ama arkada ek sorgu ve ek mekanizma çalışır.', sahneler: 'Param çekildi, Çift tahsilat' },
+        ornek: 'Belirsiz ödemeyi sistem kendisi sorgularsa yolcu fark etmez; ama arkada ek sorgu ve ek mekanizma çalışır.', sahneler: 'Para var, bilet yok' },
     ],
     konusma: [
       '“Bu sistemin dört ayağı var. Birini güçlendirirken genellikle bir diğerinden ödün veririz.”',
@@ -47,6 +47,9 @@ window.ICERIK = {
       secenekler: {},
       terimler: ['dagitik', 'availability', 'pricing', 'pnr', 'eticket', 'ticketing', 'settlement', 'gecikme', 'p95', 'kanal'],
       konusma: [
+        '(v6) Tahminden sonra Bağımlılıklar ekranında kalın: “Neden bu kadar bağımlı?” kutusu perdede. Sistemi anlatmaya yaklaşık 5 dakika ayırın; problemler buradan doğacak.',
+        'Vurgu: “Başka sektörlerde ürün ve fiyat çoğu zaman sabittir. Havacılıkta aynı koltuğun satılabilirliği ve fiyatı her an değişir, aynı envanter onlarca kanaldan aynı anda satılır.”',
+        'Girişte söyleyin: “Birçok senaryo var; müdürlük olarak en çok üzerinde çalıştığımız üç konudan bahsedeceğim.”',
         'Salona sorun: “Bir uçak bileti aslında nedir?” Cevaplar genelde “koltuk” ya da “belge” olur. Arkasında bir zincir olduğunu gösterin.',
         'Ekranda en uzun payın Payment olduğunu gösterin: sürenin büyük bölümü dış sağlayıcıda geçer, bizim kodumuzda değil.',
         'Ödemeden sonraki halkaları işaret edin: para alındıktan sonra bir şey ters giderse sorun artık teknik değil, finansaldır. Bu cümle 2. sahneye köprüdür.',
@@ -84,6 +87,7 @@ window.ICERIK = {
       },
       terimler: ['timeout', 'disttx', 'saga', 'reconciliation', 'state', 'bekleyen', 'belirsiz', 'mukerrer', 'idempotency'],
       konusma: [
+        '(v6) Sahnenin adı “Para var, bilet yok”: kurumda (Jira’da) bu adla geçiyor.',
         'Ana cümle: “Bir servisten cevap alamamak, işlemin gerçekleşmediği anlamına gelmez.”',
         'Yalnızca salonun seçtiği şıkkın bedelini anlatın: “Bunu kazandınız, bunu ödediniz. Başka şık seçseydiniz bedeliniz farklı olurdu.”',
         'Hemen iade seçilirse: müşteri hemen rahatlar, ama bileti aslında kesilmiş yolcuların parası da iade edilir (finansal tutarsızlık).',
@@ -221,6 +225,9 @@ window.ICERIK = {
       },
       terimler: ['l2b', 'metasearch', 'scaling', 'autoscaling', 'ratelimit', 'http429', 'lb', 'cache', 'p95', 'throughput', 'kuyruk'],
       konusma: [
+        '(v6) Sahnenin adı “High look-to-book”: kurumda kullanılan terim. 10–15 saniyede açıklayın: “Bir bilet satışı başına gelen arama sayısı.”',
+        'Yalnızca kampanya değil: bot saldırıları (bot koruması yoksa sahte aramalar kapasiteyi tüketir) ve yapay zekâ ajanları (bir kullanıcı adına onlarca sorgu). Notlar perdede.',
+        'Salona soru: “Sizin sistemlerinizde yapay zekâ ajanlarının sorguları şimdiden görünüyor mu?” (el kaldırma yeter).',
         'Ana cümle: “Havacılık dağıtımında yalnızca satışları değil, satışa dönüşmeyen aramaları da yönetiyoruz.”',
         'Oylama sırasında salona “Ara!” düğmesine basmalarını söyleyin: kendi ürettikleri trafik bir sonraki koşuda görünür.',
         'Rate limiting’in tek başına kriterleri geçtiğini, ama reddedilen aramaların bir iş kaybı olabileceğini tartışın.',
@@ -309,6 +316,7 @@ window.ICERIK = {
         'Bu sahnede ikisi de problem ya da çözüm değildir. Aynı satış, aynı koşulda iki hattan geçer. Her biri farklı koşulda zorlanır: EDIFACT oturum kopmasında, NDC teklif süresinin kısalmasında. Önlemler de hatta özgüdür.',
       ],
       ekranda: {
+        v6: 'v6: tek aşama (Model). İki hattın akışı, servis katmanının yönü ve Gerçek dünyada verileri; koşu ve oylama yok.',
         problem: 'İki hattın modeli: EDIFACT beş aşama, NDC dört aşama.',
         canli: 'Normal koşulda iki hat yan yana.',
         oylama: 'Salon bir koşul seçer: fiyat motoru yavaş, teklif süresi kısa, GDS oturumu kopuyor, yoğun trafik.',
@@ -323,6 +331,8 @@ window.ICERIK = {
       },
       terimler: ['edifact', 'ndc', 'gds', 'pnr', 'offer', 'order', 'oneorder', 'emd', 'stateful', 'airshopping', 'iata', 'isret'],
       konusma: [
+        '(v6) Kapanışta, etkileşimsiz: yalnızca model ekranı. Soru sormayın, karşılaştırmaya girmeyin.',
+        'Ana cümle: “Servis katmanında yönümüz: teklif ve sipariş havayolunda; mesaj tabanlı EDIFACT’tan API tabanlı NDC’ye. İkisi uzun süre yan yana yaşayacak.”',
         'Ana cümle: “Hiçbiri doğası gereği daha hızlı ya da güvenilir değil: sonuç, koşullara ve mühendisliğe bağlı.”',
         'Ekranda bir “kazanan” yok; bunu açıkça söyleyin. Teklif süresinin dolması teknik hata değil, iş kuralıdır.',
         'Notları okuyun: NDC ile ONE Order aynı şey değildir; NDC kullanan bir havayolu arka planda PNR, e-bilet ve EMD kullanabilir; GDS’ler NDC içeriğini de dağıtabilir.',
@@ -385,6 +395,8 @@ window.ICERIK = {
       ['Otomatik / elle ilerleme', 'Otomatikte koşu bitince sonraki aşamaya geçilir.'],
       ['Sunum / mühendislik modu', 'Mühendislik modu perdede ayrıntılı olay kaydını gösterir.'],
       ['Programdaki sahneye dön', 'Panelde başka senaryoya geçildiyse adımı programdaki senaryoya döndürür.'],
+      ['Oyunu başlat (2 dk)', 'v6: katılım ekranında oyun siz başlatana kadar kapalı (önce giriş dinlensin). Başlatınca 2 dakika sonra kendiliğinden biter.'],
+      ['⏱ Süreyi başlat', 'Telefondaki kumandanın üstünde: sunum başlarken dokunun. 15. dakikadan sonra turuncu, 20’den sonra kırmızı; basılı tutunca sıfırlanır.'],
       ['Oyunu 2 dk sonra bitir', 'Katılım ekranında (v4): geri sayım başlar, süre dolunca uçuş durur ve miller sabitlenir. “1 dk” daha kısası; “süreyi kaldır” oyunu yeniden açar.'],
       ['Çek', 'Ödül ekranında kazananı seçer. Örnek katılımcılar ve önceki kazananlar aday olmaz; “Bir daha çek” yenisini seçer.'],
       ['Bütün seçenekleri göster', 'v4 sade raporunda bütün şıkları ve kriterleri açar; bir başlığa tıklamak o şıkkın kartlarını gösterir.'],
@@ -394,11 +406,12 @@ window.ICERIK = {
       ['v2', 'Sahneye özgü karşılaştırma modeli; yalnızca ölçülen değerler; iş kuralı reddi teknik hatadan ayrı; her sonuçta beş soru: iş problemi, yaklaşım, kazanç, maliyet, riskler.'],
       ['v3', 'v2 değerlendirmesi aynen; ilk sahnedeki servis zinciri API Gateway olmadan, daha sade.'],
       ['v4', 'v3 + ilk sahnede tahmin oylaması ve bozulan halka; tuzak şık yok (ödemede üç şık, son koltukta bilinçli overbooking); sade sonuç raporu; oyun sonunda, ilk sahneden sonra ve kapanışta ödül çekilişi. '],
-      ['v5', 'v4 + her sahnede kaynaklı 2024–2025 gerçek veriler (Gerçek dünyada kutusu); overbooking %15 (no-show %5–15), bilet tutarı 2.850 TL. Bu rehberdeki ölçümler v5 içindir.'],
+      ['v5', 'v4 + her sahnede kaynaklı 2024–2025 gerçek veriler (Gerçek dünyada kutusu); overbooking %15 (no-show %5–15), bilet tutarı 2.850 TL.'],
+      ['v6', 'Müdürlükle prova sonrası, odaklı: Bir uçak bileti nedir (bağımlılık vurgusu) → Para var, bilet yok → High look-to-book (bot ve yapay zekâ ajanları) → EDIFACT ve NDC (yalnızca model). Oyun girişten sonra elle başlar. Bu rehberdeki ölçümler ve sahne sırası v6 içindir.'],
     ],
     akislar: [
-      ['Kısa akış (~15–20 dk)', 'Katılım + uçuş oyunu → Ödül → Bilet (tahmin) → Ödül → Ödeme → Son koltuk → Çift tahsilat → Arama yağmuru → Zincirleme kesinti → EDIFACT/NDC → Kapanış → Son ödül → Sorular'],
-      ['Tam akış (10 sahne)', 'Kısa akışa Fiyat ve önbellek, İptal ve iade, Yapay zekâ ajanları eklenir.'],
+      ['v6 akışı (~20 dk)', 'Katılım ve giriş (~5 dk) → Oyunu başlat (2 dk) → Ödül → Bir uçak bileti nedir + bağımlılıklar (~5 dk) → Ödül → Para var, bilet yok → High look-to-book (~7–8 dk birlikte) → EDIFACT ve NDC, yalnızca model → Kapanış (~2 dk) → Son ödül → vakit kalırsa sorular'],
+      ['Ek sahneler', 'Son koltuk, Çift tahsilat, Fiyat ve önbellek, Zincirleme kesinti, İptal ve iade, Yapay zekâ ajanları: v5 ve öncesi akışlarda; v6’da sunulmuyor.'],
     ],
     kategoriler: [
       ['Başarılı', 'İşlem iş açısından tamamlandı.'],
