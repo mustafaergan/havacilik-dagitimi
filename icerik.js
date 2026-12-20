@@ -2,6 +2,30 @@
 window.ICERIK = {
   baslik: 'Yazılımcı Gözüyle Havacılık Dağıtımı',
   altBaslik: 'Canlı laboratuvarın slayt slayt çalışma rehberi',
+
+  // Girizgâh (QR okutulurken, ilk 5–6 dakika): sistemin dört ayaklı dengesi. Her sahne bu ayaklardan birini güçlendirir, birinden öder.
+  denge: {
+    anaCumle: 'Her sahnede seçimi siz yapacaksınız; sonucu ve bedelini birlikte göreceğiz.',
+    ayaklar: [
+      { ad: 'Müşteri memnuniyeti', soru: 'Yolcu ne kadar bekliyor, fiyat sürprizi yaşıyor mu, ödemesi belirsiz kalıyor mu?',
+        ornek: 'Fiyatı önbellekten gösterip hızlı cevap verirsek yolcu memnun olur; ama fiyat güncelliğini yitirmiş olabilir.', sahneler: 'Bilet, Arama yağmuru' },
+      { ad: 'Veri tutarlılığı', soru: 'Aynı koltuk iki kişiye satıldı mı, aynı ödeme iki kez çekildi mi?',
+        ornek: 'Koltuğu kilitlersek çift satış olmaz; ama yoğunlukta yolcular sırada bekler.', sahneler: 'Son koltuk, Çift tahsilat' },
+      { ad: 'Kaynak yönetimi', soru: 'Sistem yoğunlukta ne kadar isteği kaldırıyor, darboğaz nerede, ne kadar sunucu gerekiyor?',
+        ornek: 'Her yağmura yetecek sistem kurabiliriz; ama yılın çoğunda boş duran kapasiteye para öderiz.', sahneler: 'Arama yağmuru, Zincirleme kesinti' },
+      { ad: 'Operasyonel yük ve maliyet', soru: 'İtiraz, iptal, çağrı merkezi, ek sorgu, mutabakat: bedeli kim taşıyor?',
+        ornek: 'Belirsiz ödemeyi sistem kendisi sorgularsa yolcu fark etmez; ama arkada ek sorgu ve ek mekanizma çalışır.', sahneler: 'Param çekildi, Çift tahsilat' },
+    ],
+    konusma: [
+      '“Bu sistemin dört ayağı var. Birini güçlendirirken genellikle bir diğerinden ödün veririz.”',
+      '“Müşteri memnuniyetini artırırken veri tutarlılığından, kaynakları artırırken şirketin maliyetinden öderiz.”',
+      '“Mükemmel sistem yok; amacımız doğru dengeyi bilinçli kurmak.”',
+      '“Bunu yaparken havacılıkta ve büyük sistemlerde gerçekten kullanılan çözümlerin dengeyi nasıl kurduğunu göreceğiz.”',
+      '“Salonun çoğunluğu hangisini seçerse sistemi o şekilde çalıştıracağız. Kimse yanılmayacak; her seçimin kazancı da bedeli de var.”',
+    ],
+    dikkat: '“Bayat fiyat” yerine “güncelliğini yitirmiş fiyat” deyin. “Operasyonel yük” yerine somut örnek verin: itiraz, iptal, çağrı merkezi.',
+    kapanis: 'Hiçbir güvence bedelsiz değil; mesele bedeli bilerek ödemek.',
+  },
   kapanis: 'Havacılıkta her iş probleminin bir mühendislik karşılığı, her mühendislik kararının da ticari ve operasyonel bir sonucu vardır.',
 
   // Sahne başına anlatım. secenekler: strateji kimliği → { ne: ne yapar, neden: neden böyle sonuçlanır }

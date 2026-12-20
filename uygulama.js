@@ -50,6 +50,35 @@
       <p class="uyari">Sahne sonuçları simülasyondur. Her sahnenin “Gerçek dünyada” bölümündeki veriler kaynaklıdır (2024–2025); sahnedeki arıza oranları salonda görünsün diye büyütülmüştür.</p>
     </section>`);
 
+  // Sunum notlarının ilk maddesi: girizgâhta anlatılan dört ayaklı denge.
+  ekle('denge', null, 'Girizgâh: dengenin dört ayağı', () => `
+    <section class="slayt">
+      <p class="ust-etiket">Girizgâh · QR okutulurken</p>
+      <h2>Dengenin dört ayağı</h2>
+      <div class="kart is"><p>${esc(I.denge.anaCumle)}</p></div>
+      <div class="terim-kartlar denge-ayaklar">
+        ${I.denge.ayaklar.map((a, i) => `
+          <div class="terim-kart">
+            <span class="kart-etiket">${i + 1}. ayak · ${esc(a.sahneler)}</span>
+            <h3>${esc(a.ad)}</h3>
+            <p>${esc(a.soru)}</p>
+            <p class="soluk">${esc(a.ornek)}</p>
+          </div>`).join('')}
+      </div>
+      <div class="iki-kolon">
+        <div>
+          <h3>Söyleyeceklerim</h3>
+          <ul class="notlar">${I.denge.konusma.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h3>Dikkat</h3>
+          <p class="soluk">${esc(I.denge.dikkat)}</p>
+          <h3>Kapanışa bağla</h3>
+          <p>${esc(I.denge.kapanis)}</p>
+        </div>
+      </div>
+    </section>`);
+
   ekle('rehber', null, 'Bu rehber nasıl kullanılır', () => `
     <section class="slayt">
       <h2>Bu rehber nasıl kullanılır</h2>
