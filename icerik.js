@@ -31,21 +31,21 @@ window.ICERIK = {
   // Sahne başına anlatım. secenekler: strateji kimliği → { ne: ne yapar, neden: neden böyle sonuçlanır }
   sahneler: {
     bilet: {
-      benzetme: 'Bir uçak bileti, ekranda tek bir düğme; arkada ise sırayla çalışan yedi halkalı bir zincir: satış kanalı ve altı servis.',
+      benzetme: 'Bir uçak bileti, ekranda tek bir düğme; arkada ise sırayla çalışan çok sayıda servisten oluşan bir zincir. Ekrandaki model: satış kanalı ve yedi servis (v6: Fraud / Risk dahil; v3–v5: altı servis).',
       anlatim: [
-        'Yolcu “satın al”a bastığında tek bir işlem yapılmaz. Önce boş yer sorulur (Availability), sonra fiyat hesaplanır (Pricing), yer tutulur ve rezervasyon kaydı (PNR) açılır (Reservation), para çekilir (Payment), bilet kesilir (Ticketing), en sonunda yolcuya bildirim gider ve para hesaplaşmaya (Settlement) aktarılır.',
+        'Yolcu “satın al”a bastığında tek bir işlem yapılmaz. Önce boş yer sorulur (Availability), sonra fiyat hesaplanır (Pricing), yer tutulur ve rezervasyon kaydı (PNR) açılır (Reservation), para çekilir (Payment), işlem risk taramasından geçer (Fraud / Risk, v6), bilet kesilir (Ticketing), en sonunda yolcuya bildirim gider ve para hesaplaşmaya (Settlement) aktarılır.',
         'Her halka ayrı bir servistir. Biri yavaşlarsa toplam süre uzar; biri durursa ondan sonraki her şey durur. Yazılımcı için bu bir dağıtık sistem problemidir: uçtan uca gecikme, servis bağımlılığı ve hata yayılımı.',
         'Önce sağlıklı zinciri ve her halkanın süreye katkısını görürüz. Sonra (v4) salon hangi halka bozulursa satışın en çok etkileneceğini tahmin eder; o halka bozulur ve sonuç sağlıklı zincirle yan yana gösterilir.',
       ],
       ekranda: {
-        problem: 'Zincirin modeli: satış kanalı, altı servis ve her servisin tipik gecikmesi.',
-        oylama: 'Tahmin: “Hangi servis bozulursa satış en çok etkilenir?” Salon Availability, Pricing, Payment ve Ticketing arasından oy verir.',
+        problem: 'Zincirin modeli: satış kanalı, yedi servis (v6’da Fraud / Risk dahil) ve her servisin tipik gecikmesi.',
+        oylama: 'Tahmin: “Hangi servis bozulursa satış en çok etkilenir?” Salon Availability, Pricing, Payment, Fraud / Risk (v6) ve Ticketing arasından oy verir. Sunumcu şıkkı alt çubuktan elle de seçebilir.',
         uygula: 'Halka bozuldu: çoğunluğun seçtiği servis yavaşlar ve %25 hata verir; aynı istekler bozuk zincirden geçer.',
         canli: 'Telefonlardaki her katılımcı bir istek. İstekler zincirde ilerler; telefon kendi isteğinin izini gösterir.',
         karsilastir: 'Bağımlılıklar: her servisin süreye payı ve “durursa kaç adım durur”; bozulan halka kırmızı, altta sağlıklı → bozuk karşılaştırması.',
       },
       secenekler: {},
-      terimler: ['dagitik', 'availability', 'pricing', 'pnr', 'eticket', 'ticketing', 'settlement', 'gecikme', 'p95', 'kanal'],
+      terimler: ['dagitik', 'availability', 'pricing', 'pnr', 'fraud', 'eticket', 'ticketing', 'settlement', 'gecikme', 'p95', 'kanal'],
       konusma: [
         '(v6) Tahminden sonra Bağımlılıklar ekranında kalın: “Neden bu kadar bağımlı?” kutusu perdede. Sistemi anlatmaya yaklaşık 5 dakika ayırın; problemler buradan doğacak.',
         'Vurgu: “Başka sektörlerde ürün ve fiyat çoğu zaman sabittir. Havacılıkta aynı koltuğun satılabilirliği ve fiyatı her an değişir, aynı envanter onlarca kanaldan aynı anda satılır.”',
@@ -53,11 +53,12 @@ window.ICERIK = {
         'Salona sorun: “Bir uçak bileti aslında nedir?” Cevaplar genelde “koltuk” ya da “belge” olur. Arkasında bir zincir olduğunu gösterin.',
         'Ekranda en uzun payın Payment olduğunu gösterin: sürenin büyük bölümü dış sağlayıcıda geçer, bizim kodumuzda değil.',
         'Ödemeden sonraki halkaları işaret edin: para alındıktan sonra bir şey ters giderse sorun artık teknik değil, finansaldır. Bu cümle 2. sahneye köprüdür.',
-        'Tahminden önce dört halkayı Türkçeleriyle sayın: Availability (yer durumu), Pricing (fiyatlama), Payment (ödeme), Ticketing (biletleme). Sonra birkaç saniye sessiz kalın.',
-        'Sonuç: aynı arıza oranı, farklı bedel. Availability bozulursa satış durur ama kimsenin parası gitmez; Ticketing bozulursa para çekilmiş ama bilet yok: “Param çekildi, biletim nerede?”',
+        'Tahminden önce şıkları Türkçeleriyle sayın: Availability (yer durumu), Pricing (fiyatlama), Payment (ödeme), Fraud / Risk (risk kontrolü; okunuşu “frod”), Ticketing (biletleme). Sonra birkaç saniye sessiz kalın.',
+        'Sonuç: aynı arıza oranı, farklı bedel. Ödemeden önceki halka (Availability, Pricing) bozulursa satış durur ama kimsenin parası gitmez; ödemeden sonraki halka (Fraud / Risk, Ticketing) bozulursa para çekilmiş ama bilet yok: “Para var, bilet yok.” Kaybedilen satış sayısı birbirine yakındır; fark hasarın türündedir.',
       ],
       sorular: [
-        ['Gerçekte de altı servis mi var?', 'Sayı kuruluşa göre değişir; sahnedeki zincir kavramsal bir modeldir. Gerçekte önde kimlik doğrulama ve yönlendirme yapan bir API Gateway gibi altyapı katmanları da vardır; v3’te sade tutmak için gösterilmez. Önemli olan sıralı bağımlılık fikri.'],
+        ['Fraud kontrolü neden ödemeden sonra?', 'Ödemede önce provizyon (bloke) alınır; risk taraması kart, yolcu ve rota bilgisiyle bilet kesilmeden önce yapılır. Şüpheli işlem bilete dönmez, provizyon iade edilir. Taramanın ödemeden önce yapıldığı düzenler de vardır; sahne yaygın olan “provizyon → risk → bilet” sırasını gösterir.'],
+        ['Gerçekte de bu kadar mı servis var?', 'Sayı kuruluşa göre değişir; sahnedeki zincir kavramsal bir modeldir. Gerçekte önde kimlik doğrulama ve yönlendirme yapan bir API Gateway gibi altyapı katmanları da vardır; v3’te sade tutmak için gösterilmez. Önemli olan sıralı bağımlılık fikri.'],
         ['Neden hepsi sırayla, paralel değil mi?', 'Bazı adımlar paralel olabilir, ama ödeme bilet kesilmeden, bilet ödeme alınmadan yapılamaz: iş kuralı sırayı belirler.'],
       ],
       dikkat: 'Sahnedeki süreler simülasyon değerleridir, gerçek sistem ölçümü değildir.',
@@ -429,6 +430,7 @@ window.ICERIK = {
     pnr: { ad: 'PNR (Passenger Name Record)', alan: 'havacilik', tanim: 'Rezervasyon kaydı: yolcu, uçuş segmentleri, iletişim ve bilet bilgisinin tutulduğu kayıt. Altı karakterli bir kodla bilinir.' },
     eticket: { ad: 'E-bilet', alan: 'havacilik', tanim: 'Bilet kesildiğinde oluşan elektronik belge; yolcunun uçma hakkını gösterir. PNR’den ayrı bir kayıttır.' },
     emd: { ad: 'EMD (Electronic Miscellaneous Document)', alan: 'havacilik', tanim: 'Bagaj, koltuk seçimi gibi ek hizmetlerin elektronik belgesi.' },
+    fraud: { ad: 'Fraud / Risk (sahtecilik ve risk kontrolü)', alan: 'havacilik', tanim: 'Ödemede provizyon alındıktan sonra, bilet kesilmeden önce işlemin kart, yolcu ve rota bilgisiyle risk taramasından geçirilmesi. Şüpheli işlem bilete dönmez, provizyon iade edilir.' },
     ticketing: { ad: 'Ticketing (biletleme)', alan: 'havacilik', tanim: 'Ödemesi alınan rezervasyon için e-biletin kesilmesi.' },
     availability: { ad: 'Availability (yer durumu)', alan: 'havacilik', tanim: 'Bir uçuşta hangi sınıfta kaç satılabilir yer olduğunu döner.' },
     pricing: { ad: 'Pricing (fiyatlama)', alan: 'havacilik', tanim: 'Uçuş, tarih, sınıf ve kurallara göre fiyatı hesaplayan servis. Hesaplaması pahalıdır.' },
