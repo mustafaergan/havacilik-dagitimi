@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dağıtımın sistem yönü · Anlatım kılavuzu</title>
+<meta name="description" content="Sunumu nasıl anlatacağım: akış, sahne sahne konuşma, şıklar, İngilizce terimler ve okunuşları, benzetmeler, kapanış.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1730'/%3E%3Cpath d='M5 18l22-8-6 13-4-5-5 3 1-5z' fill='%23f5b942'/%3E%3C/svg%3E">
+<style>
+  :root { --zemin: #0b1730; --kart: #12234a; --cizgi: #24396b; --yazi: #e9eef8; --soluk: #9fb0d0; --vurgu: #f5b942; --iyi: #6fd3a0; --kotu: #ff8a8a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--zemin); color: var(--yazi); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: rgba(11, 23, 48, .96); border-bottom: 1px solid var(--cizgi); padding: .6em 1.2em; display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
+  header a { color: var(--vurgu); text-decoration: none; }
+  header nav { display: flex; gap: .8em; flex-wrap: wrap; font-size: .85em; }
+  header nav a { color: var(--soluk); }
+  main { max-width: 60em; margin: 0 auto; padding: 1.2em 1.2em 4em; }
+  h1 { font-size: 1.9em; margin: .4em 0 .1em; }
+  h2 { margin: 2.2em 0 .5em; padding-top: .4em; border-top: 1px solid var(--cizgi); color: var(--vurgu); scroll-margin-top: 4em; }
+  h3 { margin: 1.4em 0 .3em; }
+  p.alt { color: var(--soluk); margin-top: 0; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: .8em 1.1em; margin: .8em 0; }
+  .soz { border-left: 4px solid var(--vurgu); background: rgba(245, 185, 66, .08); padding: .6em 1em; border-radius: 6px; margin: .7em 0; font-style: italic; }
+  .dikkat { border-left: 4px solid var(--kotu); background: rgba(255, 138, 138, .08); padding: .6em 1em; border-radius: 6px; margin: .7em 0; }
+  table { width: 100%; border-collapse: collapse; margin: .6em 0; font-size: .93em; }
+  th, td { text-align: left; vertical-align: top; padding: .45em .6em; border-bottom: 1px solid var(--cizgi); }
+  th { color: var(--soluk); font-weight: 600; }
+  td b { color: var(--yazi); }
+  .okunus { font-family: ui-monospace, Consolas, monospace; color: var(--vurgu); white-space: nowrap; }
+  ul, ol { padding-left: 1.3em; }
+  li { margin: .2em 0; }
+  .sure { float: right; color: var(--soluk); font-size: .8em; font-weight: 400; }
+  code { background: rgba(255, 255, 255, .08); padding: .05em .35em; border-radius: 4px; }
+  @media print { header { position: static; } body { background: #fff; color: #000; } h2 { color: #000; } .kart { background: #fff; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="./">← Rehber</a>
+  <strong>Anlatım kılavuzu</strong>
+  <nav>
+    <a href="#akis">Akış</a><a href="#giris">Giriş</a><a href="#bilet">Bilet</a><a href="#odeme">Para var, bilet yok</a>
+    <a href="#arama">High look-to-book</a><a href="#ndc">EDIFACT ve NDC</a><a href="#kapanis">Kapanış</a>
+    <a href="#terimler">Terimler</a><a href="#benzetmeler">Benzetmeler</a><a href="#perde">Perde ve kumanda</a>
+  </nav>
+</header>
+<main>
+<h1>Dağıtımın sistem yönü</h1>
+<p class="alt">Sunumu nasıl anlatacağım: akış, sahne sahne konuşma, salona sorulan sorular ve şıklar, İngilizce terimler ve okunuşları, benzetmeler, kapanış. Provalarda konuşulanların derlemesidir.</p>
+
+<h2 id="akis">Akış (yaklaşık 20 dakika)</h2>
+<table>
+  <tr><th>#</th><th>Adım</th><th>Süre</th><th>Ne olur</th></tr>
+  <tr><td>1</td><td>Katılım: Dağıtımın sistem yönü</td><td>~5 dk</td><td>QR ile katılım, giriş konuşması; sonra "Oyunu başlat (2 dk)" ile birlikte uçuş</td></tr>
+  <tr><td>2</td><td>Ödül: uçuşun en iyisi</td><td>~1 dk</td><td>Ödül uçuşun birincisine; ekranda uçuşa katılan herkes mil sırasıyla</td></tr>
+  <tr><td>3</td><td>Bir uçak bileti aslında nedir?</td><td>~5 dk</td><td>Model → Canlı akış → Tahmin → Halka bozuldu → Bağımlılıklar</td></tr>
+  <tr><td>4</td><td>Ödül: tahminde bulunanlar</td><td>~1 dk</td><td>Tahmin oylamasında oy veren herkes arasından</td></tr>
+  <tr><td>5</td><td>Para var, bilet yok</td><td rowspan="2">~7–8 dk</td><td>Problem → Canlı → Karar → Uygula → Değerlendirme</td></tr>
+  <tr><td>6</td><td>High look-to-book</td><td>Problem → Canlı → Karar → Uygula → Değerlendirme</td></tr>
+  <tr><td>7</td><td>EDIFACT ve NDC</td><td>~2 dk</td><td>Model → Akış → Oturum koparsa (etkileşimsiz)</td></tr>
+  <tr><td>8</td><td>Kapanış</td><td>~1 dk</td><td>Dört sahnenin özeti</td></tr>
+  <tr><td>9</td><td>Son ödül</td><td>~1 dk</td><td>En çok etkinliğe katılanlar arasından; sonra bütün kazananlar sırayla</td></tr>
+  <tr><td>10</td><td>Sorularınız</td><td>kalan süre</td><td>Telefondan soru; yapay zekâ cevabı sorunun altında</td></tr>
+</table>
+<div class="dikkat">Sahnelerdeki sayılar <b>simülasyondur</b>; mantığı göstermek içindir, gerçek sistem ölçümü değildir. Kaynaklı veriler yalnızca "Gerçek dünyada" kutularındadır. Bunu bir kez, ilk sahnede söyle.</div>
+
+<h2 id="giris">Giriş ve dengenin dört ayağı <span class="sure">katılım sırasında</span></h2>
+<p>Katılım adımları: QR kodu okutun ya da adresi yazın, ad-soyad girin. Üç ödül var: uçuş oyunu, tahmin ve en çok katılım.</p>
+<div class="soz">"Mükemmel bir sistem yok, kararlar var. Bir müşteriyi mutlu ederken binlerce müşterinin işini yavaşlatabilirsiniz; operasyonel yükü azaltırken maliyeti büyütebilirsiniz. Bugün bu kararları siz vereceksiniz, sunum sizin seçtiğiniz yönde ilerleyecek."</div>
+<p>Dengenin dört ayağı:</p>
+<ol>
+  <li><b>Müşteri memnuniyeti</b>: yolcu hızlı ve doğru sonuç ister.</li>
+  <li><b>Veri tutarlılığı</b>: para, koltuk ve bilet her sistemde aynı şeyi söylemeli.</li>
+  <li><b>Kaynak yönetimi</b>: sunucu, bulut ve insan kaynağı sınırlı.</li>
+  <li><b>Operasyonel yük ve maliyet</b>: her önlemin bir işletme bedeli var.</li>
+</ol>
+<p>Sonra: "Şimdi oyunla başlayalım." Kumandada <b>Oyunu başlat (2 dk)</b>. Oyun sırasında: "Bulutlara dikkat, her bulut 100 mil götürür; büyük parlayan jeton 500 mil."</p>
+
+<h2 id="bilet">1 · Bir uçak bileti aslında nedir? <span class="sure">~5 dk</span></h2>
+<h3>Çerçeve</h3>
+<div class="soz">"Elinizdeki şey bir bilet numarası, bir PNR kodu gibi görünüyor. Ama o bir belge değil; koca bir entegrasyon ağının ürünü. Önce bu ağın modeline bakacağız, sonra bir satışın canlı akışını izleyeceğiz, en sonda da neyin bozulacağını sizinle tahmin edeceğiz."</div>
+<p>Ekrandaki zincir bir modeldir; gerçekte çok daha fazla servis çalışır. Bunu bir kez söyle, tekrarlama.</p>
+<h3>Zincir (soldan sağa)</h3>
+<table>
+  <tr><th>Halka</th><th>Ne yapar</th></tr>
+  <tr><td><b>Satış kanalı</b></td><td>Yolcunun geldiği kapı: Web / Mobil, GDS (acente), NDC, OTA, çağrı merkezi. Kanal ne olursa olsun arkadaki zincir aynıdır; değişen, isteğin hangi dille (EDIFACT ya da NDC) ve ne kadar zengin içerikle geldiğidir.</td></tr>
+  <tr><td><b>Availability</b></td><td>Bu uçuşta, bu sınıfta satılabilir yer var mı? Yalnızca bakar, koltuğu tutmaz.</td></tr>
+  <tr><td><b>Pricing</b></td><td>O yerin şu anki fiyatı ve kuralları (iade, değişiklik, bagaj). "Availability soruyor: koltuk var mı? Pricing soruyor: kaça?"</td></tr>
+  <tr><td><b>Reservation</b></td><td>Koltuğu yolcu adına ayırır, PNR (rezervasyon kaydı) açar.</td></tr>
+  <tr><td><b>Payment</b></td><td>Parayı alır; önce genelde provizyon (bloke).</td></tr>
+  <tr><td><b>Fraud / Risk</b></td><td>İşlem şüpheli mi? Kart, yolcu ve rota bilgisiyle risk taraması; şüpheliyse bilet kesilmez, provizyon iade edilir.</td></tr>
+  <tr><td><b>Ticketing</b></td><td>E-bilet numarası kesilir; yolcu için bağlayıcı an.</td></tr>
+  <tr><td><b>Notification &amp; Settlement</b></td><td>Notification: yolcuya onay (e-posta, SMS). Settlement: havayolu ile acente/kanal arasındaki paranın hesaplaşması, mahsuplaşma (acente satışlarında BSP üzerinden).</td></tr>
+</table>
+<h3>Tahmin</h3>
+<p>Soru: "Sizce hangi servis bozulursa satış en çok etkilenir? Seçtiğinizi bozacağız." Şıklar: Availability, Pricing, Payment, Fraud / Risk, Ticketing. Seçilen halka yavaşlar ve hata verir.</p>
+<h3>Bağımlılıklar ekranında ne söylenecek</h3>
+<div class="soz">"Hangi halka koparsa kopsun satış duruyor. Ama asıl soru 'nerede koptu?'. Ödemeden önce koparsa bir satış kaybederiz. Ödemeden sonra koparsa parası alınmış, bileti olmayan bir yolcumuz olur. Bir sonraki sahne tam olarak bu."</div>
+<ul>
+  <li>Kaybedilen satış sayısı halkadan halkaya yakın; <b>fark hasarın türünde</b>.</li>
+  <li>Ödemeden önce (Availability, Pricing): satış kaçar, kimsenin parası takılmaz.</li>
+  <li>Ödemeden sonra (Fraud / Risk, Ticketing): para alınmış, bilet yok → finansal sorun.</li>
+  <li>"Başka sektörlerde ürün ve fiyat çoğu zaman sabittir. Havacılıkta aynı koltuğun satılabilirliği ve fiyatı her an değişir; aynı envanter onlarca kanaldan aynı anda satılır."</li>
+</ul>
+
+<h2 id="odeme">2 · Para var, bilet yok <span class="sure">~4 dk</span></h2>
+<p><b>Durum:</b> Ödeme alındı, biletleme servisine istek gitti, cevap kayboldu. Bilet kesildi mi, kesilmedi mi bilmiyoruz.</p>
+<div class="soz">"Ucuz bileti bulmuşsunuz, para çekilmiş ama bilet yok. Ya çağrı merkezini ararsınız, ya da fark etmeden ikinci kez ödersiniz: çift ödeme. Bir servisten cevap alamamak, işlemin gerçekleşmediği anlamına gelmez."</div>
+<p>Zincirde "Kurtarma kararı" ve "Bildirim" normal satış adımları değildir: cevap kaybolunca seçilen kararın çalıştığı ve sonucun yolcuya bildirildiği adımlardır.</p>
+<h3>Şıklar</h3>
+<table>
+  <tr><th>Şık</th><th>Ne yapar</th><th>Kazanç</th><th>Bedel</th></tr>
+  <tr><td><b>Biletlemeden durumu sorgula</b></td><td>"Bu işlem için bilet kesildi mi?" diye yeniden sorar</td><td>Belirsizlik hemen biter</td><td>Her belirsiz işlemde ek çağrı ve yük; servis tamamen çökmüşse sorgu da cevapsız kalır</td></tr>
+  <tr><td><b>Bekleyene al, arka planda doğrula</b></td><td>Yolcuya "işleminiz onaylanıyor" denir, arka planda tekrar tekrar kontrol edilir</td><td>Servis çökse bile işlem kaybolmaz</td><td>Yolcu bekler; bekleyen işlemleri izlemek gerekir</td></tr>
+  <tr><td><b>Ödemeyi hemen iade et</b></td><td>Belirsiz işlemde parayı geri verir</td><td>Hızlı, basit</td><td>Bilet aslında kesilmişse hem bilet var hem para iade edilmiş; satış da kaybolur</td></tr>
+</table>
+<div class="soz">Özet: "Sorgula doğruyu öğrenir, bekle zaman kazanır, iade riski keser ama satışı kaybettirir." Önerilen yaklaşım (Saga): önce sorgula, cevap yoksa bekleyene al ve mutabakatla kapat.</div>
+<p>Değerlendirme: "Binde bir müşteri için bütün müşterilere ek bir sorgu yükü bindirdik; bu bir karar. Bu riski cebimize koyup birkaç milisaniye daha bekletiyoruz ki o yolcu mağdur olmasın."</p>
+
+<h2 id="arama">3 · High look-to-book <span class="sure">~4 dk</span></h2>
+<p><b>Look-to-book ratio</b>: bir satışa karşılık kaç arama yapıldığı. <b>High look-to-book</b>: çok arama, az satış.</p>
+<div class="soz">"Az satış, çok arama. Kampanya, botlar ve artık yapay zekâ ajanları: bir komut yazıyoruz, ajan bizim için binlerce fiyat sorgusu atıyor ve sonunda belki bir bilet alıyor. Havayolu her sorguya satış olacakmış gibi cevap vermek zorunda."</div>
+<p>Canlı akışta istekler kanallardan çıkıp Rate limit, Load balancer ve Cache'ten geçer, arama servisinde yığılır.</p>
+<h3>Şıklar: "Arama trafiği satışın çok üstünde: ilk hangisini yaparsınız?"</h3>
+<table>
+  <tr><th>Şık</th><th>Ne olur</th><th>Söylenecek</th></tr>
+  <tr><td><b>Sunucu sayısını artır</b></td><td>Daha çok istek karşılanır, maliyet yaklaşık beş katı; gecikme hâlâ hedefin üstünde</td><td>"Parayla çözülür ama pahalıdır; botlara da sunucu kiralamış oluruz. Bugün 1 milyon, yarın 2 milyon istek gelirse kapasiteyi yine katlamak gerekir."</td></tr>
+  <tr><td><b>Rate Limiting uygula (bot ve gerçek kullanıcı)</b></td><td>Sistem korunur, gecikme düşer; ama isteklerin çoğu bilerek reddedilir</td><td>"Sistem kurtuldu ama satış kaçtı. Botu tamamen kesmek de doğru değil; yapay zekâ ajanlarına sınırlı izin vermek gerekiyor."</td></tr>
+  <tr><td><b>Cache kullan</b></td><td>Aynı soruya tekrar cevap üretilmez; neredeyse herkes cevap alır</td><td>"Gereksiz işi ortadan kaldırır. Bedeli fiyatın biraz eski olabilmesi; asıl fiyat rezervasyonda doğrulanır. Ama tek başına yetmez: cache'te olmayan aramalar hâlâ yavaş."</td></tr>
+</table>
+<p>Load balancer (yük dengeleyici) her şirkette zaten var; bu yüzden şık değil, her koşuda açık.</p>
+<h3>Değerlendirme ekranını okumak</h3>
+<ul>
+  <li>Solda "Önlem yokken" ve "Sizin seçiminiz": aynı istekler, aynı trafik; tek fark seçilen önlem.</li>
+  <li><b>Kontrol</b>: P95 gecikme 1 saniyenin altında mı, kuyruk taşıyor mu. "3 sn+ (zaman aşımı)": sistem hâlâ zaman aşımı sınırında.</li>
+  <li>"Bütün seçenekleri göster" ile üç şık ve önerilen yaklaşım yan yana açılır.</li>
+</ul>
+<div class="soz">"Rate limit korur, sunucu büyütür, cache gereksiz işi kaldırır. Tek bir doğru şık yok; şirketler bunları birlikte kullanır. Mükemmel değil, kararlı bir sistem."</div>
+
+<h2 id="ndc">4 · EDIFACT ve NDC <span class="sure">~2 dk</span></h2>
+<p>Etkileşimsiz: Model → Akış → Oturum koparsa.</p>
+<table>
+  <tr><th>Hat</th><th>Adımlar</th></tr>
+  <tr><td><b>EDIFACT (geleneksel)</b></td><td>Availability → Pricing → PNR → Payment → Fraud / Risk → Ticketing</td></tr>
+  <tr><td><b>NDC (teklif ve sipariş)</b></td><td>AirShopping → OfferPrice → OrderCreate → Payment &amp; Fulfillment</td></tr>
+</table>
+<ul>
+  <li><b>AirShopping</b>: rota ve tarihe göre teklif listesi; geleneksel availability + fiyat sorgusunun karşılığı.</li>
+  <li><b>OfferPrice</b>: seçilen teklifin güncel ve kesin fiyatı.</li>
+  <li><b>OrderCreate</b>: teklif siparişe dönüşür; PNR yaratmanın karşılığı. Sipariş tek kayıt; ödeme ve bilet onun durumları.</li>
+  <li><b>Payment &amp; Fulfillment</b>: ödeme ve siparişin yerine getirilmesi (bilet/belge).</li>
+</ul>
+<div class="soz">"EDIFACT'ta havayolu fiyatı önceden dağıtır; GDS o fiyatı saklar ve satar. NDC'de havayolu teklifi o anda kendisi üretir. Fark şu: teklifi artık aracı değil, havayolu üretiyor. Dinamik fiyatlandırma ve paketler (bagaj, koltuk, yemek) buradan geliyor."</div>
+<p><b>Oturum koparsa</b>: GDS ile kurulan oturum kopar. Oturum tutan EDIFACT zorlanır, durumsuz NDC etkilenmez (simülasyonda EDIFACT 20 satışın ~6'sını tamamlar, NDC 20'sini).</p>
+<div class="soz">"Eski sistem bir telefon görüşmesi gibi: hat koparsa her şey baştan. NDC ise her mesajı kendi başına giden bir yazışma."</div>
+<div class="dikkat">"NDC her zaman daha iyi" deme. Teklif süresi kısaldığında NDC daha çok kaybeder. Doğrusu: "Durumsuz olmak bu arızaya karşı koruyor." Rakam: <b>dolaylı (acente) satışların</b> yaklaşık %88'i hâlâ EDIFACT üzerinden; dünyanın tamamı değil. "NDC ile ONE Order aynı şey değil."</div>
+
+<h2 id="kapanis">Kapanış <span class="sure">~1 dk</span></h2>
+<p>Her karttan tek cümle:</p>
+<ol>
+  <li><b>Bilet:</b> "Bir bilet çok sayıda servisin ortak sözü; halka nerede koparsa kopsun satış durur, ama ödemeden sonra koparsa para alınmış, bilet yok."</li>
+  <li><b>Para var, bilet yok:</b> "Cevap alamamak, işlemin olmadığı anlamına gelmez."</li>
+  <li><b>High look-to-book:</b> "Sistemi korumak ile satışı korumak aynı şey değil; tek önlem yetmiyor."</li>
+  <li><b>EDIFACT ve NDC:</b> "Hangi arızaya dayanıklı olduğunuzu seçiyorsunuz."</li>
+</ol>
+<p>Ekrandaki cümle: "Havacılıkta her iş probleminin bir mühendislik karşılığı, her mühendislik kararının da ticari ve operasyonel bir sonucu vardır."</p>
+<div class="soz">Son söz: "Mükemmel sistem yok; kararlı sistem var. Bugün kararları siz verdiniz."</div>
+<p>Soru-cevaba geçerken: "Yazılım tarafında her soruyu cevaplamaya çalışırım; süreç tarafında ekipten destek alabilirim." Bitiş: "Dinlediğiniz için teşekkür ederim."</p>
+
+<h2 id="terimler">İngilizce terimler ve okunuşları</h2>
+<table>
+  <tr><th>Terim</th><th>Okunuş</th><th>Anlamı</th></tr>
+  <tr><td>Availability</td><td class="okunus">ı-vey-lı-BİL-ı-ti</td><td>Satılabilir yer durumu</td></tr>
+  <tr><td>Pricing</td><td class="okunus">PRAY-sing</td><td>Fiyatlama</td></tr>
+  <tr><td>Reservation</td><td class="okunus">re-zır-VEY-şın</td><td>Rezervasyon, PNR açma</td></tr>
+  <tr><td>Payment</td><td class="okunus">PEY-mınt</td><td>Ödeme</td></tr>
+  <tr><td>Fraud / Risk</td><td class="okunus">frod / risk</td><td>Sahtecilik ve risk kontrolü</td></tr>
+  <tr><td>Ticketing</td><td class="okunus">Tİ-kı-ting</td><td>Biletleme</td></tr>
+  <tr><td>Notification</td><td class="okunus">no-ti-fi-KEY-şın</td><td>Bildirim</td></tr>
+  <tr><td>Settlement</td><td class="okunus">SET-ıl-mınt</td><td>Hesaplaşma, mahsuplaşma ("Entertainment" değil)</td></tr>
+  <tr><td>Distributed transaction</td><td class="okunus">dis-TRİB-yu-tıd tren-ZEK-şın</td><td>Birden çok bağımsız sistemin dokunduğu tek iş</td></tr>
+  <tr><td>Saga pattern</td><td class="okunus">SAA-gı PET-ırn</td><td>İşi küçük adımlara bölmek; her adımın bir geri alma (telafi) adımı var</td></tr>
+  <tr><td>Reconciliation</td><td class="okunus">rek-ın-sil-i-EY-şın</td><td>Mutabakat: kayıtları karşılaştırıp uyuşmazlığı bulmak ve düzeltmek</td></tr>
+  <tr><td>State management</td><td class="okunus">steyt MEN-ic-mınt</td><td>İşlemin hangi durumda olduğunu doğru tutmak (bekliyor, ödendi, biletlendi…)</td></tr>
+  <tr><td>Look-to-book ratio</td><td class="okunus">luk-tu-buk REY-şo</td><td>Arama sayısının satışa oranı</td></tr>
+  <tr><td>High look-to-book</td><td class="okunus">hay luk-tu-buk</td><td>Çok arama, az satış</td></tr>
+  <tr><td>Scalability</td><td class="okunus">skey-la-BİL-i-ti</td><td>Ölçeklenebilirlik</td></tr>
+  <tr><td>Rate limiting</td><td class="okunus">reyt LİM-i-ting</td><td>Belirli sürede izin verilen istek sayısına tavan</td></tr>
+  <tr><td>Load balancing / balancer</td><td class="okunus">loud BEL-ın-sing</td><td>Trafiği sunuculara dağıtmak / bunu yapan bileşen</td></tr>
+  <tr><td>Auto scaling</td><td class="okunus">O-to SKEY-ling</td><td>Yüke göre sunucu sayısını kendiliğinden artırıp azaltmak</td></tr>
+  <tr><td>Cache / Caching</td><td class="okunus">keş / KE-şing</td><td>Önbellek: daha önce üretilmiş cevabı tekrar vermek</td></tr>
+  <tr><td>P95</td><td class="okunus">pi doksan beş</td><td>95. yüzdelik: isteklerin %95'i bu süreden hızlı biter; ortalamanın sakladığı yavaş ucu gösterir</td></tr>
+  <tr><td>EDIFACT</td><td class="okunus">E-di-fakt</td><td>Eski, mesaj tabanlı ve oturumlu standart</td></tr>
+  <tr><td>NDC</td><td class="okunus">en-di-si</td><td>New Distribution Capability: teklif ve siparişi havayolunun ürettiği API standardı</td></tr>
+  <tr><td>GDS</td><td class="okunus">ci-di-es</td><td>Global Distribution System: acentelere havayolu içeriğini dağıtan ağ</td></tr>
+  <tr><td>OTA</td><td class="okunus">o-ti-ey</td><td>Online travel agency: çevrimiçi seyahat acentesi; "GDS acentenin aracı, OTA yolcunun vitrini"</td></tr>
+  <tr><td>AirShopping</td><td class="okunus">ER-şa-ping</td><td>NDC teklif araması</td></tr>
+  <tr><td>OfferPrice</td><td class="okunus">O-fır prays</td><td>Teklifin kesin fiyatı</td></tr>
+  <tr><td>OrderCreate</td><td class="okunus">OR-dır kri-EYT</td><td>Sipariş oluşturma</td></tr>
+  <tr><td>Payment &amp; Fulfillment</td><td class="okunus">PEY-mınt end ful-FİL-mınt</td><td>Ödeme ve siparişin yerine getirilmesi</td></tr>
+  <tr><td>Offer &amp; Order</td><td class="okunus">O-fır end OR-dır</td><td>Teklif ve sipariş modeli</td></tr>
+  <tr><td>ONE Order</td><td class="okunus">van OR-dır</td><td>Tek sipariş kaydı hedefi (NDC'den ayrı)</td></tr>
+  <tr><td>PNR</td><td class="okunus">pi-en-ar</td><td>Passenger Name Record: rezervasyon kaydı</td></tr>
+  <tr><td>EMD</td><td class="okunus">i-em-di</td><td>Ek hizmet belgesi (bagaj, koltuk)</td></tr>
+  <tr><td>BSP</td><td class="okunus">bi-es-pi</td><td>IATA'nın acente satışları için hesaplaşma sistemi</td></tr>
+</table>
+
+<h2 id="benzetmeler">Benzetmeler</h2>
+<ul>
+  <li><b>Bilet:</b> "Bir kâğıt değil; birbiriyle konuşan çok sayıda servisin verdiği bir söz."</li>
+  <li><b>Para var, bilet yok:</b> "Kargoyu gönderdiniz, takip numarası gelmedi. Paket yola çıktı mı, çıkmadı mı?"</li>
+  <li><b>EDIFACT ve NDC:</b> "Hazır menüden sipariş vermek ile garsonla konuşup kişiye özel menü kurmak."</li>
+  <li><b>Oturum koparsa:</b> "Telefon görüşmesi koparsa her şey baştan; yazışmada her mesaj kendi başına gider."</li>
+  <li><b>Look-to-book:</b> "Mağazaya bin kişi girip bir kişinin alışveriş yapması; ama kasiyer bin kişiye de fiyat söylemek zorunda."</li>
+</ul>
+
+<h2 id="perde">Perde ve kumanda</h2>
+<ul>
+  <li><b>Kumanda (telefon):</b> adımlar, aşamalar, "Şık: …" düğmeleri; sağ üstte sunum süresi geri sayımı (son 5 dk turuncu, aşınca kırmızı).</li>
+  <li><b>Şıkkı elle seçmek:</b> Karar/Tahmin ekranında şık satırına tıkla ya da alt çubuktaki "Şık: …" düğmesine bas; akış hemen o şıkla başlar. Yeniden basmak salonun oyuna döndürür.</li>
+  <li><b>Sorular:</b> cevabı gelmemiş soruda "Yapay zekâ cevabı hazırlanıyor…" görünür; cevap gelince sorunun altında açılır. "Cevabı gizle" ile kapatılır. Liste uzunsa fare tekerleği, ↑/↓ ya da kumandadaki "Önceki/Sonraki soru".</li>
+  <li><b>Tuşlar:</b> → / Page Down / boşluk ileri, ← / Page Up geri.</li>
+  <li><b>İnternet giderse:</b> perde bir süre sonra çevrimdışı moda geçer, sunum bu bilgisayarda sürer; katılımcılar o sırada yanıt veremez.</li>
+  <li><b>Sunumdan önce:</b> yeni etkinlik ya da panelde "Sunumu yeniden başlat"; sunum sayfasını açtıktan sonra güncelleme gelirse F5.</li>
+</ul>
+</main>
+</body>
+</html>
