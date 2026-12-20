@@ -1,6 +1,6 @@
 // Çalışma rehberinin anlatım içeriği. Ölçümler olcum.js'ten gelir (simülasyon; kaynaklı gerçek veriler de olcum.js'te, sahnenin “gercek” alanında).
 window.ICERIK = {
-  baslik: 'Yazılımcı Gözüyle Havacılık Dağıtımı',
+  baslik: 'Dağıtımın sistem yönü',
   altBaslik: 'Canlı laboratuvarın slayt slayt çalışma rehberi',
 
   // Girizgâh (QR okutulurken, ilk 5–6 dakika): sistemin dört ayaklı dengesi. Her sahne bu ayaklardan birini güçlendirir, birinden öder.
