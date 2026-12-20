@@ -316,7 +316,7 @@ window.ICERIK = {
         'Bu sahnede ikisi de problem ya da çözüm değildir. Aynı satış, aynı koşulda iki hattan geçer. Her biri farklı koşulda zorlanır: EDIFACT oturum kopmasında, NDC teklif süresinin kısalmasında. Önlemler de hatta özgüdür.',
       ],
       ekranda: {
-        v6: 'v6: tek aşama (Model). İki hattın akışı, servis katmanının yönü ve Gerçek dünyada verileri; koşu ve oylama yok.',
+        v6: 'v6: Model → Akış. Önce iki hattın modeli ve servis katmanının yönü, sonra normal koşulda iki hattın canlı akışı; oylama, koşul seçimi ve karşılaştırma yok.',
         problem: 'İki hattın modeli: EDIFACT beş aşama, NDC dört aşama.',
         canli: 'Normal koşulda iki hat yan yana.',
         oylama: 'Salon bir koşul seçer: fiyat motoru yavaş, teklif süresi kısa, GDS oturumu kopuyor, yoğun trafik.',
@@ -331,7 +331,7 @@ window.ICERIK = {
       },
       terimler: ['edifact', 'ndc', 'gds', 'pnr', 'offer', 'order', 'oneorder', 'emd', 'stateful', 'airshopping', 'iata', 'isret'],
       konusma: [
-        '(v6) Kapanışta, etkileşimsiz: yalnızca model ekranı. Soru sormayın, karşılaştırmaya girmeyin.',
+        '(v6) Kapanışta, etkileşimsiz: önce model, sonra iki hattın normal koşulda akışı. Soru sormayın, karşılaştırmaya girmeyin; akışı gösterip yönü anlatın.',
         'Ana cümle: “Servis katmanında yönümüz: teklif ve sipariş havayolunda; mesaj tabanlı EDIFACT’tan API tabanlı NDC’ye. İkisi uzun süre yan yana yaşayacak.”',
         'Ana cümle: “Hiçbiri doğası gereği daha hızlı ya da güvenilir değil: sonuç, koşullara ve mühendisliğe bağlı.”',
         'Ekranda bir “kazanan” yok; bunu açıkça söyleyin. Teklif süresinin dolması teknik hata değil, iş kuralıdır.',
@@ -407,10 +407,10 @@ window.ICERIK = {
       ['v3', 'v2 değerlendirmesi aynen; ilk sahnedeki servis zinciri API Gateway olmadan, daha sade.'],
       ['v4', 'v3 + ilk sahnede tahmin oylaması ve bozulan halka; tuzak şık yok (ödemede üç şık, son koltukta bilinçli overbooking); sade sonuç raporu; oyun sonunda, ilk sahneden sonra ve kapanışta ödül çekilişi. '],
       ['v5', 'v4 + her sahnede kaynaklı 2024–2025 gerçek veriler (Gerçek dünyada kutusu); overbooking %15 (no-show %5–15), bilet tutarı 2.850 TL.'],
-      ['v6', 'Müdürlükle prova sonrası, odaklı: Bir uçak bileti nedir (bağımlılık vurgusu) → Para var, bilet yok → High look-to-book (bot ve yapay zekâ ajanları) → EDIFACT ve NDC (yalnızca model). Oyun girişten sonra elle başlar. Bu rehberdeki ölçümler ve sahne sırası v6 içindir.'],
+      ['v6', 'Müdürlükle prova sonrası, odaklı: Bir uçak bileti nedir (bağımlılık vurgusu) → Para var, bilet yok → High look-to-book (bot ve yapay zekâ ajanları) → EDIFACT ve NDC (model ve akış, etkileşimsiz). Oyun girişten sonra elle başlar. Bu rehberdeki ölçümler ve sahne sırası v6 içindir.'],
     ],
     akislar: [
-      ['v6 akışı (~20 dk)', 'Katılım ve giriş (~5 dk) → Oyunu başlat (2 dk) → Ödül → Bir uçak bileti nedir + bağımlılıklar (~5 dk) → Ödül → Para var, bilet yok → High look-to-book (~7–8 dk birlikte) → EDIFACT ve NDC, yalnızca model → Kapanış (~2 dk) → Son ödül → vakit kalırsa sorular'],
+      ['v6 akışı (~20 dk)', 'Katılım ve giriş (~5 dk) → Oyunu başlat (2 dk) → Ödül → Bir uçak bileti nedir + bağımlılıklar (~5 dk) → Ödül → Para var, bilet yok → High look-to-book (~7–8 dk birlikte) → EDIFACT ve NDC, model ve akış (etkileşimsiz) → Kapanış (~2 dk) → Son ödül → vakit kalırsa sorular'],
       ['Ek sahneler', 'Son koltuk, Çift tahsilat, Fiyat ve önbellek, Zincirleme kesinti, İptal ve iade, Yapay zekâ ajanları: v5 ve öncesi akışlarda; v6’da sunulmuyor.'],
     ],
     kategoriler: [
